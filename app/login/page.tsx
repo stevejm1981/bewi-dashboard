@@ -32,6 +32,9 @@ export default function LoginPage() {
           <h2 className="headline text-3xl mb-1">Sign in</h2>
           <p className="text-sm text-ink-muted mb-8">Use your nominated account.</p>
           <LoginForm />
+          <p className="text-xs text-ink-muted mt-8 leading-relaxed">
+            Forgotten your password, or need an account? Ask a dashboard admin (Lee Hopkins) to reset it or add you.
+          </p>
         </div>
       </div>
     </div>

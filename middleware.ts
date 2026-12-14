@@ -45,6 +45,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Someone signed in with a temporary password must choose their own first
+  if (user?.app_metadata?.must_change_password === true && !isPublic && pathname !== '/account/password') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/account/password';
+    return NextResponse.redirect(url);
+  }
+
   return supabaseResponse;
 }
 

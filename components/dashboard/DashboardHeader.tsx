@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getCurrentUser, isAdmin } from '@/lib/auth/users';
 import { RefreshButton } from './RefreshButton';
 import { SignOutButton } from './SignOutButton';
 import { SyncStatusPill } from './SyncStatusPill';
@@ -12,7 +13,10 @@ const NAV_ITEMS = [
   { href: '/carrier', label: 'Carriers' },
 ];
 
-export function DashboardHeader({ active }: { active: string }) {
+export async function DashboardHeader({ active }: { active: string }) {
+  const user = await getCurrentUser();
+  const navItems = isAdmin(user) ? [...NAV_ITEMS, { href: '/users', label: 'Users' }] : NAV_ITEMS;
+
   return (
     <header className="border-b divider bg-paper">
       <div className="max-w-[1600px] mx-auto px-8 pt-7 pb-5 flex items-baseline justify-between">
@@ -28,11 +32,17 @@ export function DashboardHeader({ active }: { active: string }) {
           <SyncStatusPill />
           <RefreshButton />
           <span className="text-line-strong">·</span>
+          <Link
+            href="/account/password"
+            className="text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-ink transition-colors"
+          >
+            Password
+          </Link>
           <SignOutButton />
         </div>
       </div>
       <nav className="max-w-[1600px] mx-auto px-8 flex gap-7 -mb-px">
-        {NAV_ITEMS.map(item => {
+        {navItems.map(item => {
           const isActive = item.href === active;
           return (
             <Link
